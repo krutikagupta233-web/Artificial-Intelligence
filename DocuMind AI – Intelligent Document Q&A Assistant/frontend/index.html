@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Assistant - Document Q&A with Gemini</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-brain"></i>
+                <h2>RAG Assistant</h2>
+            </div>
+            
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop files here or click to browse</p>
+                    <span class="file-types">Supports PDF, DOCX, Excel</span>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.docx,.xlsx,.xls" hidden>
+                </div>
+                
+                <div class="file-list" id="fileList">
+                    <!-- Uploaded files will appear here -->
+                </div>
+                
+                <button class="process-btn" id="processBtn" disabled>
+                    <i class="fas fa-cogs"></i> Process Documents
+                </button>
+            </div>
+            
+            <div class="session-info" id="sessionInfo" style="display: none;">
+                <h4>Current Session</h4>
+                <p id="sessionId"></p>
+                <p id="docCount"></p>
+                <button class="new-session-btn" id="newSessionBtn">
+                    <i class="fas fa-plus"></i> New Session
+                </button>
+            </div>
+            
+            <div class="features">
+                <h4>Features</h4>
+                <ul>
+                    <li><i class="fas fa-file-pdf"></i> PDF Support</li>
+                    <li><i class="fas fa-file-word"></i> DOCX Support</li>
+                    <li><i class="fas fa-file-excel"></i> Excel Support</li>
+                    <li><i class="fas fa-robot"></i> HuggingFace LLMs</li>
+                    <li><i class="fas fa-search"></i> Smart Retrieval</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="chat-header">
+                <h1>Document Q&A Assistant</h1>
+                <p>Upload documents and ask questions about their content</p>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message welcome-message">
+                    <div class="message-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! I'm your RAG assistant powered by Google's Gemini AI.</p>
+                        <p>Upload your documents (PDF, DOCX, or Excel files) and I'll help you answer questions about their content.</p>
+                        <div class="example-questions">
+                            <p><strong>Example questions:</strong></p>
+                            <ul>
+                                <li>"What is the main topic of the document?"</li>
+                                <li>"Summarize the key points"</li>
+                                <li>"Find information about [specific topic]"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <form id="chatForm">
+                    <input 
+                        type="text" 
+                        id="questionInput" 
+                        placeholder="Ask a question about your documents..."
+                        disabled
+                    >
+                    <button type="submit" id="sendButton" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div class="input-footer">
+                    <span id="statusIndicator">Please upload documents to begin</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p id="loadingMessage">Processing...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
